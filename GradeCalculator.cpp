@@ -12,9 +12,10 @@ const int MIN_COURSE_HOURS = 1;
 const int MAX_SUBJECTS = MAX_TOTAL_HOURS / MIN_COURSE_HOURS;
 const int MAX_LECTURE_HOURS = 4;
 const int MAX_LAB_HOURS = 5;
-const int MAX_NAME_LENGTH = 25;
+const int MAX_NAME_LENGTH = 60;
 const int PASS_MARK = 60;
-const int HONOR_AVG = 90;
+const double HONOR_GPA = 3.6;
+const double GPA_EPSILON = 1e-9;
 
 struct Subject {
     string name;
@@ -145,7 +146,7 @@ string readName(const string& prompt) {
         name = name.substr(first, last - first + 1);
 
         if ((int)name.size() > MAX_NAME_LENGTH) {
-            cout << "Please keep the name under " << MAX_NAME_LENGTH + 1 << " characters.\n";
+            cout << "Please keep the name at most " << MAX_NAME_LENGTH << " characters.\n";
             continue;
         }
         return name;
@@ -355,8 +356,8 @@ int main() {
     printRow("GPA", gpa.str());
     cout << border << "\n\n";
 
-    if (book.getAverage() >= HONOR_AVG) {
-        cout << "You made it to the honor list!! Congratulations <3\n";
+    if (book.getGpa() + GPA_EPSILON >= HONOR_GPA) {
+        cout << " Congratulations you made it to the honor list!!\n";
     }
 
     if (failed > 0) {
