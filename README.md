@@ -9,7 +9,7 @@ A small C++ console program that calculates your **average**, **GPA**, and a sum
 - Supports lecture and lab/tutorial subjects
 - Prints a formatted table of all subjects with marks and letter grades
 - Shows a summary: totals, passed/failed, highest/lowest mark, average, GPA
-- Honor list message for an average of 90 or above
+- Honor list message for a GPA of 3.6 or above
 - Reminder to retake failed courses
 
 ## Build and Run
@@ -27,7 +27,7 @@ g++ -std=c++11 -o GradeCalculator GradeCalculator.cpp
 2. Enter the number of subjects.
 3. Enter your total credit hours.
 4. For each subject, enter:
-   - Name (up to 25 characters)
+   - Name (up to 60 characters)
    - Type: `L` for lecture or `T` for lab/tutorial
    - Credit hours
    - Mark out of 100
@@ -82,6 +82,8 @@ Mark (out of 100): 85
 ============================================
 ```
 
+With a GPA of 3.33, this student is not on the honor list. A GPA of 3.6 or above would add the line `Congratulations you made it to the honor list!!` after the summary.
+
 ## Rules
 
 | Rule | Value |
@@ -91,8 +93,9 @@ Mark (out of 100): 85
 | Total credit hours | 9 to 21 |
 | Credit hours per lecture | 1 to 4 |
 | Credit hours per lab/tutorial | 1 to 5 |
+| Subject name length | 1 to 60 characters |
 | Pass mark | 60 |
-| Honor list average | 90 or above |
+| Honor list GPA | 3.6 or above |
 
 The allowed total depends on how many subjects you enter. Every subject needs at least 1 hour and at most 5, so for example 3 subjects can total 9 to 15 hours, and 15 subjects can total 15 to 21 hours.
 
@@ -118,7 +121,7 @@ The program also guides each subject's hours so the final total matches exactly.
 
 ## Customizing
 
-Limits are constants at the top of `GradeCalculator.cpp`, for example `MIN_COURSE_HOURS`, `MAX_TOTAL_HOURS`, and `PASS_MARK`. Change them and recompile.
+Limits are constants at the top of `GradeCalculator.cpp`, for example `MIN_COURSE_HOURS`, `MAX_TOTAL_HOURS`, `MAX_NAME_LENGTH`, `PASS_MARK`, and `HONOR_GPA`. Change them and recompile.
 
 ## Author
 
